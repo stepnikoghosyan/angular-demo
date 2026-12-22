@@ -1,0 +1,98 @@
+<app-spinner [showSpinner]="showLoader$ | async">
+  <p-tabView [activeIndex]="0">
+    <p-tabPanel
+      header="General"
+      [appTabPanelTitleError]="showDetailsTabError$ | async"
+      data-qa="product-general-tab"
+    >
+      <app-product-details-general
+        [productData]="product$ | async"
+        [viewMode]="mode$ | async"
+        (formStateUpdated)="onGeneralTabFormValueUpdated($event)"
+        data-qa="product-general"
+      />
+    </p-tabPanel>
+
+    <p-tabPanel
+      header="Access Mode"
+      [appTabPanelTitleError]="showAccessModeTabError$ | async"
+      data-qa="product-access-mode-tab"
+    >
+      <app-access-mode
+        [formValue]="product$ | async"
+        [viewMode]="mode$ | async"
+        [minimumNumberOfUsers]="currentNumberUsers$ | async"
+        [disableAllowToAssignUsersInput]="disableAllowToAssignUsersInput$ | async"
+        (formStateUpdated)="onAccessModeTabFormValueUpdated($event)"
+        data-qa="product-access-mode"
+      />
+    </p-tabPanel>
+
+    <p-tabPanel
+      id="product-subaccounts-tab"
+      header="Subaccounts ({{ subaccountsCountOnTab$ | async }})"
+      [appTabPanelTitleError]="false"
+      data-qa="product-subaccounts-tab"
+    >
+      <app-entity-list-with-select-container
+        [config]="subaccountsConfig"
+        (changed)="onSubaccountsListDataChange($event)"
+        data-qa="product-subaccounts"
+      />
+    </p-tabPanel>
+
+    <p-tabPanel
+      header="Additional"
+      [appTabPanelTitleError]="showAdditionalTabError$ | async"
+      data-qa="product-additional-tab"
+    >
+      <app-product-details-additional
+        [productData]="product$ | async"
+        [viewMode]="mode$ | async"
+        (formStateUpdated)="onAdditionalTabFormValueUpdated($event)"
+        data-qa="product-additional"
+      />
+    </p-tabPanel>
+
+    <p-tabPanel
+      header="Payment Status"
+      [disabled]="!!(disablePaymentStatusTab$ | async)"
+      [appTabPanelTitleError]="showPaymentStatusTabError$ | async"
+      data-qa="product-payment-status-tab"
+    >
+      <app-payment-status
+        [formValue]="product$ | async"
+        [viewMode]="mode$ | async"
+        (formStateUpdated)="onPaymentStatusTabFormValueUpdated($event)"
+        data-qa="product-payment-status"
+      />
+    </p-tabPanel>
+
+    <ng-container *appFeatureFlag="FEATURE_FLAGS.ErpDataSourceAndTabs">
+      <p-tabPanel
+        *ngIf="showErpTab$ | async"
+        header="ERP"
+        [cache]="false"
+        data-qa="product-erp-tab"
+      >
+        <ng-template pTemplate="content">
+          <app-entity-field-view-container labelClass="w-13rem" data-qa="product-erp-information" />
+        </ng-template>
+      </p-tabPanel>
+    </ng-container>
+
+    <ng-container *ngIf="showHistoryTab$ | async">
+      <p-tabPanel
+        *appPermissions="[PERMISSIONS.HISTORY_VIEW]"
+        header="History"
+        [cache]="false"
+        [appTabPanelTitleError]="false"
+        data-qa="product-history-tab"
+      >
+        <ng-template pTemplate="content">
+          <app-history-container data-qa="product-history-container" />
+        </ng-template>
+      </p-tabPanel>
+    </ng-container>
+  </p-tabView>
+</app-spinner>

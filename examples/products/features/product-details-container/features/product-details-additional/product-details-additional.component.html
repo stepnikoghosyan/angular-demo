@@ -1,0 +1,20 @@
+<div class="h-full flex flex-column justify-content-between gap-4">
+  <form [formGroup]="form">
+    <div class="flex flex-column gap-4">
+      <div>
+        <label for="timeout-input" class="block 1 mb-1">Timeout (mins)</label>
+        <app-input-number id="timeout-input" formControlName="timeout" [readOnly]="isViewMode" />
+        <app-form-error-message
+          *appErrorMessage="
+            form!.controls.timeout;
+            let message;
+            fieldName: 'Timeout';
+            validationMessagesConfig: validationConfig!
+          "
+        >
+          {{ message }}
+        </app-form-error-message>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,13 @@
+<app-page-container>
+  <app-page-header
+    [subtitle]="(pageSubtitle$ | async)!"
+    subtitleIcon="pi pi-box"
+    subtitleIconColor="var(--color-product)"
+    colorMarkBgClass="bg-cyan-600"
+    [description]="(pageDescription$ | async)!"
+    [title]="(pageTitle$ | async)!"
+    [showSaveButtons]="(showSaveButtons$ | async)!"
+  />
+
+  <app-product-details-container />
+</app-page-container>

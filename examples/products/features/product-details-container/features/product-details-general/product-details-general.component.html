@@ -1,0 +1,122 @@
+<div *ngIf="form" class="h-full flex flex-column justify-content-between gap-4">
+  <form [formGroup]="form">
+    <div class="flex flex-column gap-4">
+      <div>
+        <label for="category-input" class="block mb-1"> Category </label>
+
+        <app-select
+          id="category-input"
+          styleClass="block w-full"
+          placeholder="Select Category"
+          filterPlaceholder="Search by keyword"
+          formControlName="categoryCode"
+          [fullWidth]="true"
+          [options]="(selectOptions$ | async)!"
+          cdkfocusinitial
+        />
+      </div>
+
+      <div class="max-w-modal-l">
+        <label for="product-description-input" class="block mb-1"> Description </label>
+        <input
+          type="text"
+          pInputText
+          formControlName="description"
+          id="product-description-input"
+        />
+
+        <span class="text-xs text-500 flex gap-2 align-items-center mt-1">
+          <i class="pi pi-info-circle"></i>
+          Description is visible for customers
+        </span>
+
+        <app-form-error-message
+          *appErrorMessage="form.controls.description; let message; fieldName: 'Description'"
+        >
+          {{ message }}
+        </app-form-error-message>
+      </div>
+
+      <div>
+        <label for="activation-date-input" class="block 1 mb-1">Activation Date</label>
+        <app-calendar
+          id="activation-date-input"
+          formControlName="activationDate"
+          cdkFocusInitial
+          type="dayStart"
+          [isUTC]="true"
+          [readOnly]="!!(isViewMode$ | async)"
+        />
+        <app-form-error-message
+          *appErrorMessage="
+            form!.controls.activationDate;
+            let message;
+            fieldName: 'Activation Date'
+          "
+        >
+          {{ message }}
+        </app-form-error-message>
+      </div>
+
+      <div>
+        <label for="termination-date-input" class="block 1 mb-1">Termination Date</label>
+        <div class="flex gap-2">
+          <app-calendar
+            id="termination-date-input"
+            formControlName="terminationDate"
+            class="mr-2"
+            type="dayEnd"
+            [isUTC]="true"
+            [readOnly]="!!(isViewMode$ | async)"
+          />
+
+          <ng-container *ngIf="(isViewMode$ | async) === false">
+            <ng-container *appPermissions="[PERMISSIONS.PRODUCT_CREATE, PERMISSIONS.PRODUCT_EDIT]">
+              <app-button
+                label="1 Year"
+                color="Secondary"
+                [nowrap]="true"
+                [raised]="true"
+                [textOnly]="true"
+                (clicked)="setTerminationDate(1)"
+              />
+              <app-button
+                label="2 Years"
+                color="Secondary"
+                [nowrap]="true"
+                [raised]="true"
+                [textOnly]="true"
+                (clicked)="setTerminationDate(2)"
+              />
+              <app-button
+                label="3 Years"
+                color="Secondary"
+                [nowrap]="true"
+                [raised]="true"
+                [textOnly]="true"
+                (clicked)="setTerminationDate(3)"
+              />
+            </ng-container>
+          </ng-container>
+        </div>
+        <app-form-error-message
+          *appErrorMessage="
+            form!.controls.terminationDate;
+            let message;
+            fieldName: 'Termination Date';
+            validationMessagesConfig: validationMessageConfig
+          "
+        >
+          {{ message }}
+        </app-form-error-message>
+      </div>
+    </div>
+  </form>
+
+  <app-history
+    *ngIf="showHistory$ | async"
+    [createdDate]="createdDate$ | async"
+    [modifiedBy]="modifiedBy$ | async"
+    [modifiedDate]="modifiedDate$ | async"
+  />
+</div>

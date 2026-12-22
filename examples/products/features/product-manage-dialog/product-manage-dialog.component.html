@@ -1,0 +1,15 @@
+<app-dialog-extended-header
+  [subtitle]="(dialogHeaderSubtitle$ | async)!"
+  subtitleIcon="pi pi-box"
+  subtitleIconColor="var(--color-product)"
+  colorMarkBgClass="bg-cyan-600"
+  [title]="(dialogHeaderTitle$ | async)!"
+  [description]="(dialogHeaderDescription$ | async)!"
+  [showSaveButtons]="(showSaveButtons$ | async)!"
+  [tagsLoading]="tagsLoading$ | async"
+  [tags]="tagsList$ | async"
+/>
+
+<div appDialogContent>
+  <app-product-details-container />
+</div>

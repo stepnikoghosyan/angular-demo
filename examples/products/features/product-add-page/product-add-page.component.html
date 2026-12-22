@@ -1,0 +1,12 @@
+<app-page-container>
+  <app-page-header
+    subtitle="Product"
+    subtitleIcon="pi pi-box"
+    subtitleIconColor="var(--color-product)"
+    colorMarkBgClass="bg-cyan-600"
+    [description]="(pageDescription$ | async)!"
+    title="Add Product"
+  />
+
+  <app-product-details-container />
+</app-page-container>
